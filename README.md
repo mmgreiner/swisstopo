@@ -1,8 +1,11 @@
 # Swisstopo
 
-TODO: Delete this and the text below, and describe your gem
+Checks given Swiss addresses against the street directory of [Swisstopo]. It is also used to suggest street and city names given just a short prefix.
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/swisstopo`. To experiment with that code, run `bin/console` for an interactive prompt.
+It either uses a csv file that comes with the gem, or you can optionally download the latest Strassenverzeichnis.
+
+[Swisstopo]: https://www.swisstopo.admin.ch/en/official-street-directory#Download
+
 
 ## Installation
 
@@ -11,13 +14,13 @@ TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_O
 Install the gem and add to the application's Gemfile by executing:
 
 ```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+bundle add swisstopo --github mmgreiner/swisstopo
 ```
 
 If bundler is not being used to manage dependencies, install the gem by executing:
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+gem install swisstopo --github mmgreiner/swisstopo
 ```
 
 ## Usage
@@ -29,10 +32,6 @@ TODO: Write usage instructions here
 Download both directories into the project folder before building. Run this again and rebuild to update them.
 
 ```bash
-curl -fLO https://data.geo.admin.ch/ch.swisstopo-vd.ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz_4326.csv.zip
-unzip -jo ortschaftenverzeichnis_plz_4326.csv.zip '*AMTOVZ_CSV_WGS84.csv'
-rm ortschaftenverzeichnis_plz_4326.csv.zip
-
 curl -fLO https://data.geo.admin.ch/ch.swisstopo.amtliches-strassenverzeichnis/amtliches-strassenverzeichnis_ch/amtliches-strassenverzeichnis_ch_2056.csv.zip
 unzip -p amtliches-strassenverzeichnis_ch_2056.csv.zip '*.csv' > streets.csv
 rm amtliches-strassenverzeichnis_ch_2056.csv.zip
