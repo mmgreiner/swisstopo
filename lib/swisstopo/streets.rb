@@ -73,6 +73,12 @@ module Swisstopo
       end
     end
 
+    def exist?(street, zip, city)
+      return false if [street, zip, city].compact.any? { |value| blank?(value) }
+
+      lookup(street, zip.to_s, city).any?
+    end
+
     private
 
     def blank?(value)
@@ -81,7 +87,7 @@ module Swisstopo
 
     # city_match? also accepts "Buchs" for "Buchs AG".
     def city_match?(official, given)
-      (official == given) || official.start_with(given + " ")
+      (official == given) || official.start_with?(given + " ")
     end
 
     def zip_city_match?(zip, city, match)

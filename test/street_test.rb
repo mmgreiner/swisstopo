@@ -12,6 +12,7 @@ class StreetsTest < Minitest::Test
     1;Bahnhofstrasse;5000 Aarau;Aarau;AG
     2;Dorfstrasse;5036 Oberentfelden;Oberentfelden;AG
     3;Bahnhofstrasse;5001 Aarau;Aarau;AG
+    4;Färbeweg;4663 Aarburg,Aarburg,AG
   CSV
 
   def setup
@@ -35,9 +36,9 @@ class StreetsTest < Minitest::Test
 
       streets = @klass.new(file.path)
 
-      assert_equal 3, streets.addresses.size
-      assert_equal 2, streets.streets.size
-      assert_equal 2, streets.cities.size
+      assert_equal 4, streets.addresses.size
+      assert_equal 3, streets.streets.size
+      assert_equal 3, streets.cities.size
 
       assert_equal 2, streets.lookup("Bahnhofstrasse").size
       assert_equal 1, streets.lookup("Dorfstrasse").size
@@ -58,7 +59,7 @@ class StreetsTest < Minitest::Test
         streets.send(:initialize, download: true)
       end
 
-      assert_equal 3, streets.addresses.size
+      assert_equal 4, streets.addresses.size
       assert_equal 2, streets.lookup("Bahnhofstrasse").size
 
       assert_same streets.addresses,
@@ -80,6 +81,11 @@ class StreetsTest < Minitest::Test
     end
   end
 
+  def test_download
+    s = Swisstopo::Streets.new(download: true)
+    assert s.addresses.size > 230_000
+  end
+
   def test_suggest
     Tempfile.create(["streets", ".csv"]) do |file|
       file.write(CSV_DATA)
@@ -91,6 +97,31 @@ class StreetsTest < Minitest::Test
       assert_equal 1, matches.size
       assert_equal "Bahnhofstrasse", matches.first.name
       assert_equal "5000", matches.first.zip
+    end
+  end
+
+  def test_exist
+    Tempfile.create(["streets", ".csv"]) do |file|
+      file.write(CSV_DATA)
+      file.flush
+
+      streets = Swisstopo::Streets.new(file.path)
+      s = "Bahnhofstrasse"
+      c = "Aarau"
+      z = 5000
+      assert streets.exist?(s, z, c)
+      assert streets.exist?(s, nil, c)
+      assert streets.exist?(s, z, nil)
+    end
+  end
+
+  def test_suggest_city
+    Tempfile.create(["streets", ".csv"]) do |file|
+      file.write(CSV_DATA)
+      file.flush
+
+      streets = Swisstopo::Streets.new(file.path)
+      assert_equal 2, streets.suggest_city("Aar").size
     end
   end
 end
