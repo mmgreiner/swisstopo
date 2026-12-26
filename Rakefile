@@ -3,4 +3,14 @@
 require "bundler/gem_tasks"
 require "standard/rake"
 
-task default: :standard
+require "rake/testtask"
+
+Rake::TestTask.new(:test) do |t|
+  t.libs << "lib"
+  t.libs << "test"
+  t.pattern = "test/**/*_test.rb"
+end
+
+task :default do
+  ruby "-S", "rake", "-T"
+end

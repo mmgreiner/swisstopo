@@ -24,6 +24,20 @@ gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
 
 TODO: Write usage instructions here
 
+## Data
+
+Download both directories into the project folder before building. Run this again and rebuild to update them.
+
+```bash
+curl -fLO https://data.geo.admin.ch/ch.swisstopo-vd.ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz_4326.csv.zip
+unzip -jo ortschaftenverzeichnis_plz_4326.csv.zip '*AMTOVZ_CSV_WGS84.csv'
+rm ortschaftenverzeichnis_plz_4326.csv.zip
+
+curl -fLO https://data.geo.admin.ch/ch.swisstopo.amtliches-strassenverzeichnis/amtliches-strassenverzeichnis_ch/amtliches-strassenverzeichnis_ch_2056.csv.zip
+unzip -p amtliches-strassenverzeichnis_ch_2056.csv.zip '*.csv' > streets.csv
+rm amtliches-strassenverzeichnis_ch_2056.csv.zip
+```
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. You can also run `bin/console` for an interactive prompt that will allow you to experiment.

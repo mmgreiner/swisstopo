@@ -8,9 +8,9 @@ Gem::Specification.new do |spec|
   spec.authors = ["mmgreiner"]
   spec.email = ["mmgreiner@bluewin.ch"]
 
-  spec.summary = "TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "TODO: Write a longer description or delete this line."
-  spec.homepage = "TODO: Put your gem's website or public repo URL here."
+  spec.summary = "Checks a given Swiss address against the Strassenverzeichnis of Swisstopo"
+  spec.description = spec.summary
+  spec.homepage = "https://github/mmgreiner/swisstopo"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2.0"
   spec.metadata["allowed_push_host"] = "TODO: Set to your gem server 'https://example.com'"
@@ -38,6 +38,8 @@ Gem::Specification.new do |spec|
 
   # Uncomment to register a new dependency of your gem
   # spec.add_dependency "example-gem", ">= 1.0"
+  spec.add_dependency "csv", ">= 3.3"
+  spec.add_dependency "rubyzip", ">= 3.7"
 
   # For more information and examples about making a new gem, check out our
   # guide at: https://guides.rubygems.org/make-your-own-gem/
