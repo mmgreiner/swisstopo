@@ -115,13 +115,20 @@ class StreetsTest < Minitest::Test
     end
   end
 
-  def test_suggest_city
+  def test_suggest_aar
     Tempfile.create(["streets", ".csv"]) do |file|
       file.write(CSV_DATA)
       file.flush
 
       streets = Swisstopo::Streets.new(file.path)
-      assert_equal 2, streets.suggest_city("Aar").size
+      res = streets.suggest_city("aar")
+      assert_equal 3, res.size, "returned: #{res.map { |r| [r.zip, r.city] }}"
     end
+  end
+
+  def test_suggest_zürich
+    streets = Swisstopo::Streets.new
+    res = streets.suggest_city("zür")
+    assert_equal 20, res.size, "returned: #{res.map { |r| [r.zip, r.city] }}"
   end
 end

@@ -12,4 +12,3 @@ group :development, :test do
   gem "minitest", ">= 6.1", group: :test
   gem "minitest-mock", ">= 5.27", group: :test
 end
-

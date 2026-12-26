@@ -68,9 +68,16 @@ module Swisstopo
     end
 
     def suggest_city(prefix, limit: 20)
-      cities.select do |key, matches|
-        key.start_with?(prefix.downcase)
+      found = []
+      cities.each do |key, matches|
+        next unless key.start_with?(prefix.downcase)
+        matches.uniq { |m| m.zip_label }.each do |m|
+          found << m if m.city.downcase.start_with?(prefix.downcase)
+        end
       end
+      found
+        .uniq { |c| [c.zip, c.city] }
+        .sort_by { |f| [f.city, f.zip] }.take(limit)
     end
 
     def exist?(street, zip, city)
